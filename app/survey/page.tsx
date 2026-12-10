@@ -276,6 +276,7 @@ export default function SurveyPage() {
         "LMI_INPUT",
         JSON.stringify({
           ELI,
+          completedOn: new Date().toISOString(),
           lifeSystems: timeMap,
           estimatedTotalHours: totalHours,
         })

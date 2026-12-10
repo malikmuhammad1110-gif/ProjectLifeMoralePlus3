@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { dateInputValue, rememberBaseline } from "@/lib/weekly";
 import { useRouter } from "next/navigation";
 import LogoPLM from "@/components/LogoPLM";
 
@@ -105,6 +107,7 @@ export default function ResultsPage() {
 
   const [result, setResult] = useState<any | null>(null);
   const [input, setInput] = useState<any | null>(null);
+  const [weeklyError, setWeeklyError] = useState(false);
 
   useEffect(() => {
     const rawR = localStorage.getItem("LMI_RESULT");
@@ -113,6 +116,23 @@ export default function ResultsPage() {
     if (rawR) setResult(JSON.parse(rawR));
     if (rawI) setInput(JSON.parse(rawI));
   }, []);
+
+  useEffect(() => {
+    if (typeof result?.finalLMI !== "number" || !Number.isFinite(result.finalLMI)) return;
+
+    const date = input?.completedOn ? new Date(input.completedOn) : new Date();
+    const label = (item?: Item) => item ? QUESTIONS[item.index] : undefined;
+    try {
+      rememberBaseline({
+        date: dateInputValue(Number.isNaN(date.getTime()) ? new Date() : date),
+        score: result.finalLMI,
+        pressure: label(result.topDrainers?.[0]),
+        support: label(result.topUplifters?.[0]),
+      });
+    } catch {
+      setWeeklyError(true);
+    }
+  }, [input, result]);
 
   const final =
     typeof result?.finalLMI === "number"
@@ -401,6 +421,9 @@ export default function ResultsPage() {
           >
             View My Next Steps →
           </button>
+
+          <Link className="btn ghost" href="/this-week">This Week</Link>
+          {weeklyError && <p role="status">This browser could not save your weekly baseline.</p>}
 
           <button
             className="btn ghost"

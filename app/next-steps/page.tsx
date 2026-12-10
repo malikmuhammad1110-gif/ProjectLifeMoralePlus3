@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import LogoPLM from "@/components/LogoPLM";
 
@@ -369,6 +370,13 @@ export default function NextStepsPage() {
                 0{i + 1}
               </span>
               {action}
+              {result && index > 0 && index < dynamicSlides.length - 1 && (
+                <div style={{ marginTop: 10 }}>
+                  <Link className="btn ghost" href={{ pathname: "/this-week", query: { suggestion: action } }}>
+                    Use this action
+                  </Link>
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -428,12 +436,10 @@ export default function NextStepsPage() {
             Continue →
           </button>
         ) : (
-          <button
-            className="btn primary"
-            onClick={() => (window.location.href = "/survey")}
-          >
-            Retake PLM+
-          </button>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            <Link className="btn ghost" href="/survey">Retake PLM+</Link>
+            <Link className="btn primary" href="/this-week">Choose a weekly action</Link>
+          </div>
         )}
       </section>
     </main>

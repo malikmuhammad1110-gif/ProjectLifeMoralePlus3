@@ -1,0 +1,60 @@
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.score {
+  color: var(--teal);
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.form {
+  display: grid;
+  gap: 8px;
+  max-width: 42rem;
+}
+
+.form label {
+  font-weight: 650;
+}
+
+.form :is(input, select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 8px;
+  border: 1px solid #819d91;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  color: #102c24;
+  font: inherit;
+  font-size: 16px;
+}
+
+.form textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.form button {
+  justify-self: start;
+}
+
+.history {
+  padding-left: 1.4rem;
+}
+
+.history li {
+  padding: 10px 0;
+  border-bottom: 1px solid #cbdcd6;
+  overflow-wrap: anywhere;
+}

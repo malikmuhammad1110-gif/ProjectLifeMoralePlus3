@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import LogoPLM from "@/components/LogoPLM";
 import SplashScreen from "@/components/SplashScreen";
@@ -110,6 +111,8 @@ export default function Home() {
             <button className="btn ghost" onClick={() => router.push("/next-steps")}>
               Preview Next Steps
             </button>
+
+            <Link className="btn ghost" href="/this-week">This Week</Link>
           </div>
         </div>
 

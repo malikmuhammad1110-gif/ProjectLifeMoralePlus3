@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import LogoPLM from "@/components/LogoPLM";
+import JournalNav from "@/components/JournalNav";
+import journal from "../journal.module.css";
 
 type Slide = {
   category: string;
@@ -11,7 +12,6 @@ type Slide = {
   message: string;
   actions: string[];
   mood: string;
-  gradient: string;
 };
 
 function getStateOfLife(score: number, eli: number = 5) {
@@ -97,8 +97,6 @@ const SLIDES: Slide[] = [
       "Identify the category carrying the most pressure.",
       "Focus on one realistic adjustment at a time.",
     ],
-    gradient:
-      "linear-gradient(135deg,#022c22,#065f46,#10b981,#a7f3d0)",
   },
   {
     category: "Relationships",
@@ -112,8 +110,6 @@ const SLIDES: Slide[] = [
       "Reduce repetitive emotional conflict.",
       "Notice which interactions restore your nervous system.",
     ],
-    gradient:
-      "linear-gradient(135deg,#064e3b,#047857,#34d399,#d1fae5)",
   },
   {
     category: "Financial Pressure",
@@ -127,8 +123,6 @@ const SLIDES: Slide[] = [
       "Reduce hidden emotional spending.",
       "Build predictability before luxury.",
     ],
-    gradient:
-      "linear-gradient(135deg,#14532d,#15803d,#4ade80,#dcfce7)",
   },
   {
     category: "Body & Energy",
@@ -142,8 +136,6 @@ const SLIDES: Slide[] = [
       "Use movement to regulate stress.",
       "Aim for consistency, not punishment.",
     ],
-    gradient:
-      "linear-gradient(135deg,#042f2e,#0f766e,#14b8a6,#ccfbf1)",
   },
   {
     category: "Stress & Recovery",
@@ -157,8 +149,6 @@ const SLIDES: Slide[] = [
       "Reduce overstimulation before sleep.",
       "Treat recovery as maintenance, not reward.",
     ],
-    gradient:
-      "linear-gradient(135deg,#0f172a,#164e63,#0f766e,#99f6e4)",
   },
   {
     category: "Purpose",
@@ -172,8 +162,6 @@ const SLIDES: Slide[] = [
       "Clarify what you are building toward.",
       "Make sure ambition is supported structurally.",
     ],
-    gradient:
-      "linear-gradient(135deg,#134e4a,#0d9488,#2dd4bf,#fef3c7)",
   },
   {
     category: "Next Move",
@@ -187,8 +175,6 @@ const SLIDES: Slide[] = [
       "Reduce one repeating source of emotional drag.",
       "Retake PLM+ later and compare patterns.",
     ],
-    gradient:
-      "linear-gradient(135deg,#022c22,#047857,#10b981,#fef9c3)",
   },
 ];
 
@@ -228,43 +214,19 @@ export default function NextStepsPage() {
   );
 
   return (
-    <main className="main grid" style={{ gap: 24 }}>
+    <main className={`${journal.shell} ${journal.flow}`}>
+      <JournalNav />
       <section
-        className="card"
+        className={journal.hero}
         style={{
-          minHeight: 760,
+          gap: 28,
           position: "relative",
           overflow: "hidden",
-          background: slide.gradient,
-          color: "white",
-          padding: "42px 34px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(circle at 15% 20%, rgba(255,255,255,.22), transparent 28%), radial-gradient(circle at 80% 10%, rgba(255,255,255,.14), transparent 30%), radial-gradient(circle at 50% 90%, rgba(255,255,255,.08), transparent 32%)",
-          }}
-        />
-
-        <div
-          style={{
-            position: "absolute",
-            right: -10,
-            top: 10,
-            fontSize: 260,
-            opacity: 0.12,
-            filter: "blur(.4px)",
-          }}
-        >
-          {slide.icon}
-        </div>
-
         <div style={{ position: "relative", zIndex: 2 }}>
           <div
             style={{
@@ -275,7 +237,6 @@ export default function NextStepsPage() {
               flexWrap: "wrap",
             }}
           >
-            <LogoPLM size={46} />
 
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div
@@ -372,7 +333,7 @@ export default function NextStepsPage() {
               {action}
               {result && index > 0 && index < dynamicSlides.length - 1 && (
                 <div style={{ marginTop: 10 }}>
-                  <Link className="btn ghost" href={{ pathname: "/this-week", query: { suggestion: action } }}>
+                  <Link className={journal.secondary} href={{ pathname: "/this-week", query: { suggestion: action } }}>
                     Use this action
                   </Link>
                 </div>
@@ -393,7 +354,7 @@ export default function NextStepsPage() {
         }}
       >
         <button
-          className="btn ghost"
+          className={journal.secondary}
           onClick={() => {
             if (index === 0) {
               window.location.href = "/results";
@@ -410,6 +371,8 @@ export default function NextStepsPage() {
             <button
               key={i}
               onClick={() => setIndex(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              aria-current={i === index ? "step" : undefined}
               style={{
                 width: i === index ? 36 : 10,
                 height: 10,
@@ -428,7 +391,7 @@ export default function NextStepsPage() {
 
         {index < dynamicSlides.length - 1 ? (
           <button
-            className="btn primary"
+            className={journal.primary}
             onClick={() =>
               setIndex((i) => Math.min(dynamicSlides.length - 1, i + 1))
             }
@@ -437,8 +400,8 @@ export default function NextStepsPage() {
           </button>
         ) : (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            <Link className="btn ghost" href="/survey">Retake PLM+</Link>
-            <Link className="btn primary" href="/this-week">Choose a weekly action</Link>
+            <Link className={journal.secondary} href="/survey">Retake PLM+</Link>
+            <Link className={journal.primary} href="/this-week#action">Choose a weekly action</Link>
           </div>
         )}
       </section>

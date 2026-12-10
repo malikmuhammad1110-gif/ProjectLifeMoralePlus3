@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import LogoPLM from "@/components/LogoPLM";
+import JournalNav from "@/components/JournalNav";
+import journal from "../journal.module.css";
 
 type Answer = { score?: number };
 type TimeRow = { category: string; hours: number; ri: number };
@@ -41,7 +42,6 @@ const SECTIONS = [
     icon: "🧭",
     start: 0,
     end: 5,
-    gradient: "linear-gradient(135deg,#064e3b,#10b981)",
   },
   {
     title: "Relationships & Connection",
@@ -49,7 +49,6 @@ const SECTIONS = [
     icon: "💚",
     start: 5,
     end: 10,
-    gradient: "linear-gradient(135deg,#065f46,#34d399)",
   },
   {
     title: "Work & Stability",
@@ -57,7 +56,6 @@ const SECTIONS = [
     icon: "💵",
     start: 10,
     end: 15,
-    gradient: "linear-gradient(135deg,#14532d,#22c55e)",
   },
   {
     title: "Body & Recovery",
@@ -65,7 +63,6 @@ const SECTIONS = [
     icon: "🏋🏽",
     start: 15,
     end: 20,
-    gradient: "linear-gradient(135deg,#134e4a,#14b8a6)",
   },
   {
     title: "Emotional Climate",
@@ -73,7 +70,6 @@ const SECTIONS = [
     icon: "〰️",
     start: 20,
     end: 24,
-    gradient: "linear-gradient(135deg,#0f172a,#0f766e)",
   },
 ];
 
@@ -289,111 +285,23 @@ export default function SurveyPage() {
   }
 
   return (
-    <main className="main grid" style={{ gap: 24 }}>
-      <section
-        className="card"
-        style={{
-          minHeight: 300,
-          position: "relative",
-          overflow: "hidden",
-          background:
-            "radial-gradient(circle at top left, rgba(52,211,153,.35), transparent 34%), linear-gradient(135deg,#fafff8,#ecfdf5)",
-          padding: "40px 28px",
-        }}
-      >
-        <div style={{ position: "relative", zIndex: 2 }}>
-          <LogoPLM size={54} />
-
-          <div className="pill" style={{ marginTop: 22 }}>
-            Guided Life Reflection
-          </div>
-
-          <h1
-            style={{
-              fontSize: "clamp(42px,7vw,76px)",
-              lineHeight: 0.96,
-              margin: "20px 0",
-              maxWidth: 760,
-            }}
-          >
-            Reflect on the systems shaping your life.
-          </h1>
-
-          <p
-            className="muted"
-            style={{
-              fontSize: 18,
-              lineHeight: 1.7,
-              maxWidth: 720,
-            }}
-          >
-            PLM+ measures how purpose, pressure, recovery, emotional climate,
-            relationships, and time interact to shape your overall morale.
-          </p>
-
-          <div style={{ marginTop: 24, maxWidth: 420 }}>
-            <div className="label">Overall Progress</div>
-
-            <div className="progress" style={{ marginTop: 8 }}>
-              <div style={{ width: `${progress}%` }} />
-            </div>
-
-            <div className="muted" style={{ marginTop: 8 }}>
-              {progress}% complete
-            </div>
+    <main className={`${journal.shell} ${journal.flow}`}>
+      <JournalNav current="reflect" />
+      <section className={journal.hero}>
+        <h1>Reflect on the systems shaping your life.</h1>
+        <p>Consider how purpose, pressure, recovery, relationships, and time affect how life feels.</p>
+        <div className={journal.heroProgress}>
+          <div className="label">Reflection progress · {progress}%</div>
+          <div className="progress" style={{ marginTop: 8 }} aria-hidden="true">
+            <div style={{ width: `${progress}%` }} />
           </div>
         </div>
       </section>
 
-      <section
-        className="card"
-        style={{
-          background: currentSection.gradient,
-          color: "white",
-          overflow: "hidden",
-          position: "relative",
-          padding: "34px 28px",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            right: -20,
-            top: -10,
-            fontSize: 180,
-            opacity: 0.15,
-          }}
-        >
-          {currentSection.icon}
-        </div>
-
-        <div style={{ position: "relative", zIndex: 2 }}>
-          <div
-            style={{
-              display: "inline-flex",
-              padding: "8px 12px",
-              borderRadius: 999,
-              background: "rgba(255,255,255,.16)",
-              fontWeight: 800,
-              marginBottom: 18,
-            }}
-          >
-            Section {section + 1} of {SECTIONS.length}
-          </div>
-
-          <h2
-            style={{
-              fontSize: "clamp(34px,5vw,56px)",
-              margin: "0 0 10px",
-            }}
-          >
-            {currentSection.title}
-          </h2>
-
-          <p style={{ fontSize: 18, opacity: 0.92 }}>
-            {currentSection.subtitle}
-          </p>
-        </div>
+      <section className={journal.card}>
+        <div className="label">Section {section + 1} of {SECTIONS.length}</div>
+        <h2 className={journal.sectionHeading}>{currentSection.title}</h2>
+        <p className="muted">{currentSection.subtitle}</p>
       </section>
 
       <section className="grid" style={{ gap: 18 }}>
@@ -432,6 +340,7 @@ export default function SurveyPage() {
               <input
                 className="slider"
                 type="range"
+                aria-label={q}
                 min={0}
                 max={10}
                 step={1}
@@ -454,7 +363,7 @@ export default function SurveyPage() {
         }}
       >
         <button
-          className="btn ghost"
+          className={journal.secondary}
           disabled={section === 0}
           onClick={() => setSection((s) => Math.max(0, s - 1))}
         >
@@ -479,14 +388,14 @@ export default function SurveyPage() {
 
         {section < SECTIONS.length - 1 ? (
           <button
-            className="btn primary"
+            className={journal.primary}
             onClick={() => setSection((s) => Math.min(SECTIONS.length - 1, s + 1))}
           >
             Continue →
           </button>
         ) : (
           <button
-            className="btn primary"
+            className={journal.primary}
             onClick={() =>
               document.getElementById("life-system-map")?.scrollIntoView({
                 behavior: "smooth",
@@ -499,7 +408,7 @@ export default function SurveyPage() {
       </section>
 
       <section id="life-system-map" className="card" style={{ padding: "36px 24px" }}>
-        <div className="label">Life System Mapping</div>
+        <div className="label">Weekly time map</div>
 
         <h2 style={{ marginTop: 10 }}>
           How does your week actually feel structured?
@@ -513,7 +422,7 @@ export default function SurveyPage() {
 
         <div className="kpi" style={{ marginTop: 18 }}>
           <div className="pill">
-            <b>Estimated density:</b> {totalHours} hrs
+            <b>Estimated time:</b> {totalHours} hours against a 168-hour week
           </div>
           <div className="pill">
             <b>Signal:</b> {estimatedPressure}
@@ -534,15 +443,16 @@ export default function SurveyPage() {
                   return (
                     <button
                       key={option.label}
+                      aria-pressed={active}
                       onClick={() => selectLifeSystem(systemIndex, optionIndex)}
                       style={{
                         textAlign: "left",
                         padding: "18px 18px",
-                        borderRadius: 22,
+                        borderRadius: 12,
                         border: active
                           ? "2px solid var(--primaryA)"
                           : "1px solid var(--border)",
-                        background: active ? "rgba(16,185,129,.08)" : "white",
+                        background: active ? "var(--panelTint)" : "var(--panel)",
                         cursor: "pointer",
                         transition: ".2s ease",
                       }}
@@ -594,27 +504,8 @@ export default function SurveyPage() {
         </div>
       </section>
 
-      <section
-        className="card"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(15,118,110,.95), rgba(52,211,153,.92))",
-          color: "white",
-          padding: "38px 28px",
-        }}
-      >
-        <div className="label" style={{ color: "rgba(255,255,255,.72)" }}>
-          Final Reflection
-        </div>
-
-        <h2
-          style={{
-            fontSize: "clamp(32px,5vw,56px)",
-            marginBottom: 14,
-          }}
-        >
-          Ready to calculate your Life Morale?
-        </h2>
+      <section className={journal.hero}>
+        <h2>Ready to calculate your Life Morale?</h2>
 
         <p
           style={{
@@ -630,12 +521,7 @@ export default function SurveyPage() {
 
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
           <button
-            className="btn"
-            style={{
-              background: "white",
-              color: "var(--primaryA)",
-              fontWeight: 800,
-            }}
+            className={journal.primary}
             disabled={loading}
             onClick={calculate}
           >
@@ -643,7 +529,7 @@ export default function SurveyPage() {
           </button>
 
           <button
-            className="btn ghost"
+            className={journal.secondary}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
             Back to top

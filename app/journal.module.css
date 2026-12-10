@@ -1,10 +1,4 @@
 .shell {
-  --ink: #19382e;
-  --pine: #17392e;
-  --paper: #f8f5ed;
-  --line: #deddd2;
-  --soft: #52675e;
-  --amber: #f0d29b;
   max-width: 68rem;
   margin: 0 auto;
   padding: clamp(16px, 4vw, 48px);
@@ -48,15 +42,15 @@
 .hero h1 { font: 500 clamp(2.2rem, 6vw, 4.4rem)/1.04 Georgia, serif; letter-spacing: -.045em; margin: 8px 0 18px; }
 .hero h2 { font: 500 clamp(1.55rem, 4vw, 2.6rem)/1.15 Georgia, serif; overflow-wrap: anywhere; max-width: 33ch; margin: 0 0 12px; }
 .hero p { max-width: 58ch; color: #e0e9df; margin: 0 0 18px; }
-.hero .primary { background: var(--amber); color: #332514; border-color: var(--amber); }
+.hero .primary { background: var(--gold); color: #332514; border-color: var(--gold); }
 .hero .primary:hover { background: #ffe1ae; }
 .hero .secondary { color: var(--paper); border-color: #92a79b; }
 .hero .secondary:hover { background: #2b4a3e; }
-.card { background: #fffdf8; border: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.card { background: var(--panel); border: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
 .card h2 { margin: 0 0 12px; font-size: clamp(1.2rem, 3vw, 1.65rem); }
 .card p { margin: 8px 0; }
-.muted { color: var(--soft); }
-.hero .due { color: var(--amber); font-weight: 700; }
+.muted { color: var(--muted); }
+.hero .due { color: var(--gold); font-weight: 700; }
 .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
 .metric { font: 500 2.25rem/1 Georgia, serif; font-variant-numeric: tabular-nums; }
 .label { font-size: .9rem; font-weight: 750; }
@@ -66,3 +60,59 @@
   .links { gap: 1px; }
   .links a { padding-inline: 8px; font-size: .9rem; }
 }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.steps h3 { margin: 0; }
+.steps p, .method dd { color: var(--muted); line-height: 1.55; }
+.method { display: grid; gap: 14px; margin-bottom: 0; }
+.method > div { border-top: 1px solid var(--line); padding-top: 12px; }
+.method dt { font-weight: 750; }
+.method dd { margin: 4px 0 0; }
+.footer { padding: 6px 0; }
+.returningMethod:not(:target) { display: none; }
+
+.flow :global(.card) {
+  background: var(--panel);
+  border-color: var(--line);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+.flow .primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #332514;
+}
+
+.flow .primary:hover { background: #ffe1ae; }
+.flow button { cursor: pointer; }
+.flow button:disabled { cursor: default; }
+
+.heroProgress { max-width: 26rem; }
+.heroProgress :global(.label) { color: inherit; }
+.hero :global(.progress) { background: #436155; border-color: #698277; }
+.hero :global(.progress) > div { background: var(--gold); }
+
+.card .sectionHeading {
+  font: 500 clamp(1.55rem, 4vw, 2.6rem)/1.15 Georgia, serif;
+  margin: 8px 0;
+}
+
+.scoreDetails summary { cursor: pointer; font-weight: 700; }

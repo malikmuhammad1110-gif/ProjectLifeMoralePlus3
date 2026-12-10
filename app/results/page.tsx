@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { dateInputValue, rememberBaseline } from "@/lib/weekly";
 import { useRouter } from "next/navigation";
-import LogoPLM from "@/components/LogoPLM";
+import JournalNav from "@/components/JournalNav";
+import journal from "../journal.module.css";
 
 type Item = {
   index: number;
@@ -160,11 +161,10 @@ export default function ResultsPage() {
 
   if (!result) {
     return (
-      <main className="main center">
-        <div className="card center">
-          <LogoPLM size={56} />
-
-          <h1>No PLM+ Report Yet</h1>
+      <main className={`${journal.shell} ${journal.flow}`}>
+        <JournalNav />
+        <div className={journal.hero}>
+          <h1>Your Life Morale report</h1>
 
           <p className="muted">
             Complete the reflection to generate your
@@ -172,7 +172,7 @@ export default function ResultsPage() {
           </p>
 
           <button
-            className="btn primary"
+            className={journal.primary}
             onClick={() => router.push("/survey")}
           >
             Start Reflection →
@@ -183,131 +183,38 @@ export default function ResultsPage() {
   }
 
   return (
-    <main className="main grid" style={{ gap: 24 }}>
-      <section
-        className="card"
-        style={{
-          position: "relative",
-          overflow: "hidden",
-          padding: "42px 30px",
-          background:
-            "radial-gradient(circle at top left, rgba(52,211,153,.32), transparent 30%), linear-gradient(135deg,#fafff8,#ecfdf5)",
-        }}
-      >
-        <LogoPLM size={56} />
+    <main className={`${journal.shell} ${journal.flow}`}>
+      <JournalNav />
+      <section className={journal.hero}>
+        <h1>Your Life Morale report</h1>
+        <h2>{state.title}</h2>
+        <p className="muted">{state.description}</p>
 
-        <div
-          className="pill"
-          style={{
-            marginTop: 22,
-            width: "fit-content",
-          }}
-        >
-          Your Life Morale Report
+        <p><strong className={journal.metric}>{final.toFixed(2)}</strong> Life Morale Index</p>
+        <div className="progress" aria-hidden="true">
+          <div style={{ width: `${pct}%` }} />
         </div>
 
-        <h1
-          style={{
-            fontSize: "clamp(48px,8vw,88px)",
-            lineHeight: 0.95,
-            margin: "22px 0 14px",
-          }}
-        >
-          {final.toFixed(2)}
-        </h1>
-
-        <p
-          className="muted"
-          style={{
-            fontSize: 20,
-            lineHeight: 1.7,
-            maxWidth: 700,
-          }}
-        >
-          This score reflects how your emotional load,
-          recovery, purpose, relationships, pressure,
-          and daily life systems are currently interacting.
-        </p>
-
-        <div style={{ marginTop: 26 }}>
-          <div className="progress" style={{ height: 16 }}>
-            <div style={{ width: `${pct}%` }} />
-          </div>
-        </div>
-
-        <div className="kpi" style={{ marginTop: 24 }}>
-          <div className="pill">
-            Final LMI: {final.toFixed(2)}
-          </div>
-
-          <div className="pill">
-            Raw LMS: {raw.toFixed(2)}
-          </div>
-
-          <div className="pill">
-            RI Adjusted: {riAdjusted.toFixed(2)}
-          </div>
-
-          {input?.estimatedTotalHours && (
-            <div className="pill">
-              Life Density:{" "}
-              {input.estimatedTotalHours} hrs
-            </div>
-          )}
-
-          {input?.ELI && (
-            <div className="pill">
-              ELI: {input.ELI}
-            </div>
-          )}
-        </div>
       </section>
 
-      <section
-        className="card"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(15,118,110,.96), rgba(52,211,153,.92))",
-          color: "white",
-          padding: "40px 30px",
-        }}
-      >
-        <div
-          className="label"
-          style={{
-            color: "rgba(255,255,255,.72)",
-          }}
-        >
-          Current State of Life
-        </div>
-
-        <h2
-          style={{
-            fontSize: "clamp(36px,6vw,72px)",
-            marginBottom: 12,
-            color: "white",
-          }}
-        >
-          {state.title}
-        </h2>
-
-        <p
-          style={{
-            fontSize: 19,
-            lineHeight: 1.75,
-            maxWidth: 760,
-            opacity: 0.92,
-          }}
-        >
-          {state.description}
-        </p>
+      <section className={journal.card}>
+        <details className={journal.scoreDetails}>
+          <summary>How to read your score</summary>
+          <p>The Life Morale Index is your overall reflection score. The model adjusts your starting score for how strongly experiences carry over into other parts of your week.</p>
+          <ul>
+            <li>Starting score (raw LMS) · {raw.toFixed(2)}</li>
+            <li>Score after Residual Influence (RI) adjustment · {riAdjusted.toFixed(2)}</li>
+            {input?.estimatedTotalHours > 0 && <li>Estimated weekly time · {input.estimatedTotalHours} hours</li>}
+            {input?.ELI && <li>Emotional Load Index (ELI) · {input.ELI}, your current emotional pressure rating</li>}
+          </ul>
+        </details>
       </section>
 
       <section className="grid cols-2">
         <div className="card">
-          <div className="label">Top Drainers</div>
 
-          <h2>Where morale may be leaking</h2>
+
+          <h2>What may be draining you</h2>
 
           <div className="grid" style={{ gap: 12 }}>
             {result?.topDrainers?.map(
@@ -315,9 +222,6 @@ export default function ResultsPage() {
                 <div
                   key={i}
                   className="card"
-                  style={{
-                    background: "#fff8f4",
-                  }}
                 >
                   <div
                     className="pill"
@@ -343,9 +247,9 @@ export default function ResultsPage() {
         </div>
 
         <div className="card">
-          <div className="label">Top Uplifters</div>
 
-          <h2>What is helping sustain you</h2>
+
+          <h2>What’s helping sustain you</h2>
 
           <div className="grid" style={{ gap: 12 }}>
             {result?.topUplifters?.map(
@@ -353,9 +257,6 @@ export default function ResultsPage() {
                 <div
                   key={i}
                   className="card"
-                  style={{
-                    background: "#f0fff8",
-                  }}
                 >
                   <div
                     className="pill"
@@ -381,7 +282,7 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      <section className="card center">
+      <section className={journal.hero}>
         <h2
           style={{
             fontSize: "clamp(32px,5vw,54px)",
@@ -410,11 +311,11 @@ export default function ResultsPage() {
             display: "flex",
             gap: 12,
             flexWrap: "wrap",
-            justifyContent: "center",
+
           }}
         >
           <button
-            className="btn primary"
+            className={journal.primary}
             onClick={() =>
               router.push("/next-steps")
             }
@@ -422,11 +323,11 @@ export default function ResultsPage() {
             View My Next Steps →
           </button>
 
-          <Link className="btn ghost" href="/this-week">This Week</Link>
+          <Link className={journal.secondary} href="/this-week">This Week</Link>
           {weeklyError && <p role="status">This browser could not save your weekly baseline.</p>}
 
           <button
-            className="btn ghost"
+            className={journal.secondary}
             onClick={() =>
               router.push("/survey")
             }

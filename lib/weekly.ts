@@ -48,3 +48,16 @@ export function nextReviewDate(today = new Date()) {
   date.setDate(date.getDate() + 7);
   return dateInputValue(date);
 }
+
+export function reviewStatus(reviewDate: string, today = new Date()) {
+  const currentDay = dateInputValue(today);
+  if (reviewDate < currentDay) return "overdue";
+  if (reviewDate === currentDay) return "today";
+  return "upcoming";
+}
+
+export function formatWeeklyDate(day: string) {
+  return new Intl.DateTimeFormat(undefined, {
+    month: "short", day: "numeric", year: "numeric",
+  }).format(new Date(`${day}T12:00:00`));
+}

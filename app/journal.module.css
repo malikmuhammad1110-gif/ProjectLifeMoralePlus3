@@ -87,3 +87,32 @@
 .method dd { margin: 4px 0 0; }
 .footer { padding: 6px 0; }
 .returningMethod:not(:target) { display: none; }
+
+.flow :global(.card) {
+  background: var(--panel);
+  border-color: var(--line);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+.flow .primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #332514;
+}
+
+.flow .primary:hover { background: #ffe1ae; }
+.flow button { cursor: pointer; }
+.flow button:disabled { cursor: default; }
+
+.heroProgress { max-width: 26rem; }
+.heroProgress :global(.label) { color: inherit; }
+.hero :global(.progress) { background: #436155; border-color: #698277; }
+.hero :global(.progress) > div { background: var(--gold); }
+
+.card .sectionHeading {
+  font: 500 clamp(1.55rem, 4vw, 2.6rem)/1.15 Georgia, serif;
+  margin: 8px 0;
+}
+
+.scoreDetails summary { cursor: pointer; font-weight: 700; }

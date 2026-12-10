@@ -5,6 +5,7 @@ import Link from "next/link";
 import { dateInputValue, rememberBaseline } from "@/lib/weekly";
 import { useRouter } from "next/navigation";
 import JournalNav from "@/components/JournalNav";
+import journal from "../journal.module.css";
 
 type Item = {
   index: number;
@@ -160,11 +161,10 @@ export default function ResultsPage() {
 
   if (!result) {
     return (
-      <main className="main grid" style={{ gap: 24 }}>
+      <main className={`${journal.shell} ${journal.flow}`}>
         <JournalNav />
-        <div className="card center">
-
-          <h1>No PLM+ Report Yet</h1>
+        <div className={journal.hero}>
+          <h1>Your Life Morale report</h1>
 
           <p className="muted">
             Complete the reflection to generate your
@@ -172,7 +172,7 @@ export default function ResultsPage() {
           </p>
 
           <button
-            className="btn primary"
+            className={journal.primary}
             onClick={() => router.push("/survey")}
           >
             Start Reflection →
@@ -183,19 +183,22 @@ export default function ResultsPage() {
   }
 
   return (
-    <main className="main grid" style={{ gap: 24 }}>
+    <main className={`${journal.shell} ${journal.flow}`}>
       <JournalNav />
-      <section className="card" style={{ padding: "clamp(20px, 4vw, 40px)" }}>
-        <h1 className="page-heading">Your Life Morale report</h1>
+      <section className={journal.hero}>
+        <h1>Your Life Morale report</h1>
         <h2>{state.title}</h2>
         <p className="muted">{state.description}</p>
 
-        <p><strong>{final.toFixed(2)}</strong> Life Morale Index</p>
+        <p><strong className={journal.metric}>{final.toFixed(2)}</strong> Life Morale Index</p>
         <div className="progress" aria-hidden="true">
           <div style={{ width: `${pct}%` }} />
         </div>
 
-        <details className="report-details">
+      </section>
+
+      <section className={journal.card}>
+        <details className={journal.scoreDetails}>
           <summary>How to read your score</summary>
           <p>The Life Morale Index is your overall reflection score. The model adjusts your starting score for how strongly experiences carry over into other parts of your week.</p>
           <ul>
@@ -219,9 +222,6 @@ export default function ResultsPage() {
                 <div
                   key={i}
                   className="card"
-                  style={{
-                    background: "#fff8f4",
-                  }}
                 >
                   <div
                     className="pill"
@@ -257,9 +257,6 @@ export default function ResultsPage() {
                 <div
                   key={i}
                   className="card"
-                  style={{
-                    background: "#f0fff8",
-                  }}
                 >
                   <div
                     className="pill"
@@ -285,7 +282,7 @@ export default function ResultsPage() {
         </div>
       </section>
 
-      <section className="card center">
+      <section className={journal.hero}>
         <h2
           style={{
             fontSize: "clamp(32px,5vw,54px)",
@@ -314,11 +311,11 @@ export default function ResultsPage() {
             display: "flex",
             gap: 12,
             flexWrap: "wrap",
-            justifyContent: "center",
+
           }}
         >
           <button
-            className="btn primary"
+            className={journal.primary}
             onClick={() =>
               router.push("/next-steps")
             }
@@ -326,11 +323,11 @@ export default function ResultsPage() {
             View My Next Steps →
           </button>
 
-          <Link className="btn ghost" href="/this-week">This Week</Link>
+          <Link className={journal.secondary} href="/this-week">This Week</Link>
           {weeklyError && <p role="status">This browser could not save your weekly baseline.</p>}
 
           <button
-            className="btn ghost"
+            className={journal.secondary}
             onClick={() =>
               router.push("/survey")
             }

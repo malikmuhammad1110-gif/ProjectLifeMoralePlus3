@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import JournalNav from "@/components/JournalNav";
+import journal from "../journal.module.css";
 
 type Slide = {
   category: string;
@@ -213,17 +214,14 @@ export default function NextStepsPage() {
   );
 
   return (
-    <main className="main grid" style={{ gap: 24 }}>
+    <main className={`${journal.shell} ${journal.flow}`}>
       <JournalNav />
       <section
-        className="card"
+        className={journal.hero}
         style={{
           gap: 28,
           position: "relative",
           overflow: "hidden",
-          background: "var(--pine)",
-          color: "white",
-          padding: "clamp(20px, 4vw, 42px)",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -335,7 +333,7 @@ export default function NextStepsPage() {
               {action}
               {result && index > 0 && index < dynamicSlides.length - 1 && (
                 <div style={{ marginTop: 10 }}>
-                  <Link className="btn ghost" href={{ pathname: "/this-week", query: { suggestion: action } }}>
+                  <Link className={journal.secondary} href={{ pathname: "/this-week", query: { suggestion: action } }}>
                     Use this action
                   </Link>
                 </div>
@@ -356,7 +354,7 @@ export default function NextStepsPage() {
         }}
       >
         <button
-          className="btn ghost"
+          className={journal.secondary}
           onClick={() => {
             if (index === 0) {
               window.location.href = "/results";
@@ -393,7 +391,7 @@ export default function NextStepsPage() {
 
         {index < dynamicSlides.length - 1 ? (
           <button
-            className="btn primary"
+            className={journal.primary}
             onClick={() =>
               setIndex((i) => Math.min(dynamicSlides.length - 1, i + 1))
             }
@@ -402,8 +400,8 @@ export default function NextStepsPage() {
           </button>
         ) : (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            <Link className="btn ghost" href="/survey">Retake PLM+</Link>
-            <Link className="btn primary" href="/this-week#action">Choose a weekly action</Link>
+            <Link className={journal.secondary} href="/survey">Retake PLM+</Link>
+            <Link className={journal.primary} href="/this-week#action">Choose a weekly action</Link>
           </div>
         )}
       </section>

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import LogoPLM from "@/components/LogoPLM";
+import JournalNav from "@/components/JournalNav";
 
 type Answer = { score?: number };
 type TimeRow = { category: string; hours: number; ri: number };
@@ -290,34 +290,18 @@ export default function SurveyPage() {
 
   return (
     <main className="main grid" style={{ gap: 24 }}>
+      <JournalNav current="reflect" />
       <section
         className="card"
         style={{
-          minHeight: 300,
           position: "relative",
           overflow: "hidden",
-          background:
-            "radial-gradient(circle at top left, rgba(52,211,153,.35), transparent 34%), linear-gradient(135deg,#fafff8,#ecfdf5)",
           padding: "40px 28px",
         }}
       >
         <div style={{ position: "relative", zIndex: 2 }}>
-          <LogoPLM size={54} />
 
-          <div className="pill" style={{ marginTop: 22 }}>
-            Guided Life Reflection
-          </div>
-
-          <h1
-            style={{
-              fontSize: "clamp(42px,7vw,76px)",
-              lineHeight: 0.96,
-              margin: "20px 0",
-              maxWidth: 760,
-            }}
-          >
-            Reflect on the systems shaping your life.
-          </h1>
+          <h1 className="page-heading">Reflect on the systems shaping your life.</h1>
 
           <p
             className="muted"
@@ -499,7 +483,7 @@ export default function SurveyPage() {
       </section>
 
       <section id="life-system-map" className="card" style={{ padding: "36px 24px" }}>
-        <div className="label">Life System Mapping</div>
+        <div className="label">Weekly time map</div>
 
         <h2 style={{ marginTop: 10 }}>
           How does your week actually feel structured?
@@ -513,7 +497,7 @@ export default function SurveyPage() {
 
         <div className="kpi" style={{ marginTop: 18 }}>
           <div className="pill">
-            <b>Estimated density:</b> {totalHours} hrs
+            <b>Estimated time:</b> {totalHours} hours against a 168-hour week
           </div>
           <div className="pill">
             <b>Signal:</b> {estimatedPressure}

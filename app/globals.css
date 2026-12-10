@@ -1,54 +1,47 @@
 /* ========== PLM+ Global Styles: Life Systems Theme ========== */
 
-:root{
-  --bg:#f3f8f2;
-  --panel:#ffffff;
-  --ink:#071a14;
-  --muted:#64746d;
-  --border:#dfece4;
-
-  --primaryA:#0f766e;
-  --primaryB:#34d399;
-  --teal:#059669;
-  --amber:#f59e0b;
-  --rose:#ef4444;
-  --blue:#0ea5e9;
-
-  --panelTint:#ecfdf5;
-  --cream:#fffaf0;
-  --shadow:0 14px 34px rgba(7,26,20,.08);
+:root {
+  --paper: #f8f5ed;
+  --bg: var(--paper);
+  --panel: #fffdf8;
+  --ink: #19382e;
+  --muted: #52675e;
+  --line: #deddd2;
+  --border: var(--line);
+  --pine: #17392e;
+  --gold: #f0d29b;
+  --primaryA: #245947;
+  --primaryB: #36745e;
+  --teal: #28725c;
+  --amber: #96621c;
+  --rose: #a43f42;
+  --blue: #35667a;
+  --panelTint: #eaf0e8;
+  --cream: var(--panel);
+  --shadow: 0 8px 20px rgba(25, 56, 46, .07);
 }
 
-*{box-sizing:border-box}
-html,body{height:100%}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
 
-body{
-  margin:0;
-  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
-  color:var(--ink);
-  background:
-    radial-gradient(circle at top left, rgba(52,211,153,.28), transparent 34%),
-    radial-gradient(circle at top right, rgba(14,165,233,.13), transparent 32%),
-    linear-gradient(180deg,#f9fff9 0%,#f3f8f2 45%,#eef7f0 100%);
-  -webkit-font-smoothing:antialiased;
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
 }
 
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background-image:
-    linear-gradient(rgba(15,118,110,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15,118,110,.045) 1px, transparent 1px);
-  background-size:42px 42px;
-  mask-image:linear-gradient(to bottom, rgba(0,0,0,.65), transparent 70%);
+a { color: var(--primaryA); }
+:is(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid #a06922;
+  outline-offset: 3px;
 }
 
 .main{
-  max-width:1100px;
+  max-width:68rem;
   margin:0 auto;
-  padding:24px 16px 48px;
+  padding:clamp(16px, 4vw, 48px);
 }
 
 .grid{display:grid}
@@ -58,12 +51,11 @@ body::before{
 }
 
 .card{
-  background:rgba(255,255,255,.86);
-  border:1px solid rgba(223,236,228,.95);
-  border-radius:22px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
   padding:18px;
   box-shadow:var(--shadow);
-  backdrop-filter:blur(12px);
 }
 
 .card .label{
@@ -94,7 +86,7 @@ h1,h2,h3{
   padding:7px 11px;
   border-radius:999px;
   border:1px solid var(--border);
-  background:linear-gradient(180deg,#fff,#f7fffb);
+  background:var(--panelTint);
   color:var(--ink);
   font-size:13px;
   font-weight:700;
@@ -114,6 +106,11 @@ h1,h2,h3{
 
 .btn{
   appearance:none;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
   border:1px solid var(--border);
   background:#fff;
   color:var(--ink);
@@ -130,7 +127,7 @@ h1,h2,h3{
 }
 
 .btn.primary{
-  background:linear-gradient(135deg,var(--primaryA),var(--primaryB));
+  background:var(--pine);
   color:#fff;
   border-color:transparent;
   box-shadow:0 12px 28px rgba(15,118,110,.24);
@@ -323,3 +320,12 @@ a:hover{
     line-height: 1.55 !important;
   }
 }
+
+.page-heading {
+  font: 500 clamp(2.2rem, 6vw, 4.4rem)/1.08 Georgia, serif;
+  letter-spacing: -.04em;
+  margin: 0 0 16px;
+}
+
+.report-details { margin-top: 24px; }
+.report-details summary { cursor: pointer; font-weight: 700; }
